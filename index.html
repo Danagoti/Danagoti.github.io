@@ -3,36 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DaanaGoti - Ludo Game</title>
+<title>DaanaGoti 2 Daany</title>
 <style>
-body{font-family:sans-serif;text-align:center;background:#1a1a2e;color:white;margin:0;padding:20px}
-h1{color:#ffd700;font-size:42px;margin:10px}
-p{color:#ccc}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:20px auto}
-.box{height:150px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:50px}
-.red{background:#e63946}.green{background:#2a9d8f}.yellow{background:#e9c46a}.blue{background:#457b9d}
-#dice{font-size:90px;margin:10px}
-button{background:#ffd700;color:black;border:none;padding:16px 40px;font-size:22px;border-radius:30px;font-weight:bold}
+body{font-family:sans-serif;text-align:center;background:#1a1a2e;color:white;margin:0;padding:15px}
+h1{color:#ffd700;margin:5px}
+#track{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:360px;margin:15px auto}
+.cell{background:#2d2d4a;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#888;flex-wrap:wrap}
+.cell span{background:#e63946;color:white;border-radius:50%;width:22px;height:22px;line-height:22px;font-weight:bold}
+#home{display:flex;gap:10px;justify-content:center;margin:10px}
+.goti{background:#e63946;color:white;border:3px solid white;width:55px;height:55px;border-radius:50%;font-size:20px;font-weight:bold}
+#dice{font-size:55px;letter-spacing:15px}
+button.main{background:#ffd700;color:black;border:none;padding:14px 35px;font-size:20px;border-radius:30px;font-weight:bold}
 </style>
 </head>
 <body>
 <h1>DaanaGoti</h1>
-<p>Pakistan ki apni Ludo Game</p>
-<div class="board">
-<div class="box red">RED</div>
-<div class="box green">GREEN</div>
-<div class="box yellow">YELLOW</div>
-<div class="box blue">BLUE</div>
-</div>
-<div id="dice">?</div>
-<button onclick="roll()">Daana Phenko</button>
-<p id="msg">Button dabao, daana phenko!</p>
+<p>2 Daany, tez game!</p>
+<div id="track"></div>
+<p>Ghar me gotiyan (click kro):</p>
+<div id="home"></div>
+<div id="dice">? ?</div>
+<button class="main" onclick="roll()">Daany Phenko</button>
+<p id="msg">Pehly daany phenko</p>
 <script>
-function roll(){
-let n=Math.floor(Math.random()*6)+1;
-document.getElementById("dice").innerText=n;
-document.getElementById("msg").innerText=n==6?"Chhakka! Goti bahir nikalo!":"Aya: "+n;
+let pos=[-1,-1,-1,-1],total=0,six=false,turn=false;
+function draw(){
+let t=document.getElementById("track");t.innerHTML="";
+for(let i=0;i<30;i++){
+let c=document.createElement("div");c.className="cell";c.innerText=i+1;
+pos.forEach((p,j)=>{if(p==i){let s=document.createElement("span");s.innerText=j+1;c.appendChild(s);}});
+t.appendChild(c);
 }
+let h=document.getElementById("home");h.innerHTML="";
+pos.forEach((p,j)=>{
+let b=document.createElement("button");b.className="goti";
+b.innerText=p==-1?(j+1):(p>=30?"★":j+1);
+b.onclick=()=>move(j);h.appendChild(b);
+});
+}
+function roll(){
+if(turn)return;
+let a=Math.floor(Math.random()*6)+1;
+let b=Math.floor(Math.random()*6)+1;
+total=a+b;six=(a==6||b==6);
+document.getElementById("dice").innerText=a+" "+b;
+turn=true;
+document.getElementById("msg").innerText=a+" + "+b+" = "+total+" - goti pr click kro";
+let can=pos.some(p=>p>=0&&p<30)||six;
+if(!can){document.getElementById("msg").innerText="Koi 6 nahi aya! Dobara phenko";turn=false;}
+}
+function move(j){
+if(!turn)return;
+if(pos[j]==-1){
+if(!six){document.getElementById("msg").innerText="Bahir nikalny ky liye kisi daany pr 6 chahiye";return;}
+pos[j]=0;
+}else if(pos[j]<30){
+pos[j]+=total;
+if(pos[j]>=30)document.getElementById("msg").innerText="Goti "+(j+1)+" jeet gayi!";
+}
+turn=false;draw();
+if(pos.every(p=>p>=30))document.getElementById("msg").innerText="Mubarak! Charon gotiyan jeet gayin!";
+}
+draw();
 </script>
 </body>
 </html>
