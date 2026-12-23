@@ -3,68 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DaanaGoti 2 Daany</title>
+<title>DaanaGoti 2027 - MALIK</title>
 <style>
-body{font-family:sans-serif;text-align:center;background:#1a1a2e;color:white;margin:0;padding:15px}
-h1{color:#ffd700;margin:5px}
-#track{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:360px;margin:15px auto}
-.cell{background:#2d2d4a;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#888;flex-wrap:wrap}
-.cell span{background:#e63946;color:white;border-radius:50%;width:22px;height:22px;line-height:22px;font-weight:bold}
-#home{display:flex;gap:10px;justify-content:center;margin:10px}
-.goti{background:#e63946;color:white;border:3px solid white;width:55px;height:55px;border-radius:50%;font-size:20px;font-weight:bold}
-#dice{font-size:55px;letter-spacing:15px}
-button.main{background:#ffd700;color:black;border:none;padding:14px 35px;font-size:20px;border-radius:30px;font-weight:bold}
+*{box-sizing:border-box}
+body{font-family:sans-serif;text-align:center;background:linear-gradient(#0a5c36,#063d24);color:white;margin:0;padding:12px;min-height:100vh}
+h1{font-size:46px;margin:6px;text-shadow:3px 3px #0006}
+.logo{width:170px;height:170px;object-fit:cover;border-radius:28px;border:3px solid #ffd700;box-shadow:0 6px 20px #0009;margin-top:8px}
+.owner{color:#ffd700;font-weight:bold;letter-spacing:4px;font-size:20px;cursor:pointer;user-select:none}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{background:#0007;border-radius:25px;padding:9px 16px;font-weight:bold;color:white;border:none;font-size:15px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:18px auto}
+.card{border:none;border-radius:20px;padding:30px 8px;font-size:21px;font-weight:bold;color:white;box-shadow:0 5px #0006;cursor:pointer}
+.orange{background:linear-gradient(#ffb020,#f07d00)}.purple{background:linear-gradient(#b45cff,#7b2ff7)}
+.green{background:linear-gradient(#58d13d,#1faa59)}.blue{background:linear-gradient(#35b6ff,#2471d3)}
+.popup{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9;padding:10px}
+.box{background:linear-gradient(#eafff3,#b9f0d2);color:#063d24;width:100%;max-width:430px;border-radius:24px;padding:18px;max-height:94vh;overflow:auto}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.day{background:white;border-radius:16px;padding:14px 4px;font-weight:bold}
+.day.today{background:#ffd166;border:3px solid #f07d00}.day.done{background:#2ed573;color:white}
+.big{background:linear-gradient(#ffe259,#ffa751);border:none;width:85%;max-width:400px;padding:15px;font-size:21px;font-weight:bold;border-radius:30px;margin-top:12px;color:#5b3200;cursor:pointer}
+input{font-size:22px;text-align:center;padding:11px;border-radius:14px;border:2px solid #0a5c36;width:78%;max-width:380px;margin:6px}
+.userRow{background:white;border-radius:12px;padding:10px;margin:8px 0;text-align:left;font-size:16px}
+#game{display:none}
+#potBar{font-size:20px;font-weight:bold;color:#ffd700;margin:8px}
+#wrap{position:relative;width:min(96vw,480px);margin:10px auto}
+#board{display:grid;grid-template-columns:repeat(15,1fr);width:100%;aspect-ratio:1;background:white;border:4px solid #222;border-radius:12px;overflow:hidden}
+#centerName{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);background:linear-gradient(145deg,#1a1a1a,#063d24);padding:10px 16px;border-radius:14px;border:2px solid #ffd700;box-shadow:0 4px 14px #0009;pointer-events:none;text-align:center;line-height:1.1}
+#centerName .crown{font-size:20px}
+#centerName .name{font-size:24px;font-weight:900;letter-spacing:3px;background:linear-gradient(#fff3b0,#ffd700,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cell{border:1px solid #bbb;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.r{background:#e63946}.g{background:#1faa59}.y{background:#f4c20d}.b{background:#2471d3}.w{background:white}
+.spot{background:white;border-radius:50%;width:72%;height:72%;display:flex;align-items:center;justify-content:center}
+.goti{width:80%;height:80%;min-width:14px;min-height:14px;border-radius:50%;border:2px solid white;box-shadow:0 2px 4px #0008;cursor:pointer;padding:0}
+#dice{font-size:54px;letter-spacing:14px;line-height:1.1}
+#msg{font-size:18px;font-weight:bold;min-height:24px}
 </style>
 </head>
 <body>
+
+<div class="popup" id="registerBox" style="display:none"><div class="box">
+<h2>👋 Khush Amdeed</h2>
+<p>Apna naam likho, tumhen ID code aur 500 coins milen gy</p>
+<input id="playerNameInput" placeholder="Apna naam likho">
+<button class="big" onclick="registerPlayer()">Shuru Kro</button>
+</div></div>
+
+<div class="popup" id="popup"><div class="box">
+<h2>🌙 Daily Reward</h2><p>Roz ao, roz coins lo!</p>
+<div class="days" id="days"></div>
+<button class="big" onclick="collect()">Collect</button>
+</div></div>
+
+<div class="popup" id="betBox" style="display:none"><div class="box">
+<h2>💰 Bet Lagao</h2>
+<p>Tumhary coins: <b><span id="betCoins">0</span></b></p>
+<p>Jeetny waly ko pot ka 95% mily ga</p>
+<button class="big" onclick="startBetGame(10)">🪙 10 ki Bet</button>
+<button class="big" onclick="startBetGame(100)">🪙 100 ki Bet</button>
+<button class="big" onclick="startBetGame(500)">🪙 500 ki Bet</button>
+<button class="big" onclick="startBetGame(1000)">🪙 1000 ki Bet</button>
+<button class="big" onclick="startBetGame(2000)">🪙 2000 ki Bet</button>
+<button class="big" onclick="startBetGame(10000)">🪙 10,000 ki Bet</button>
+<button class="big" onclick="startBetGame(50000)">🪙 50,000 ki Bet</button>
+<button class="big" onclick="startBetGame(100000)">🪙 1 Lakh ki Bet</button>
+<button class="big" onclick="startBetGame(500000)">🪙 5 Lakh ki Bet</button>
+<button class="big" onclick="startBetGame(1000000)">👑 1M ki Bet</button>
+<input id="customBet" type="number" placeholder="Apni bet likho, 1M tak">
+<button class="big" onclick="startCustomBet()">Meri Bet Lagao</button>
+<button class="big" onclick="startBetGame(0)">Bina Bet Khelo</button>
+<button class="big" onclick="hide('betBox')">Band Kro</button>
+</div></div>
+
+<div class="popup" id="roomBox" style="display:none"><div class="box">
+<h2>🏠 Private Room</h2><p>Tumhara Room Code:</p>
+<h1 id="roomCode" style="color:#063d24">------</h1>
+<p>Dost ko ye code bhejo</p>
+<input id="joinCode" placeholder="Code likho" maxlength="6" inputmode="numeric">
+<button class="big" onclick="joinRoom()">Join Room</button>
+<button class="big" onclick="hide('roomBox')">Band Kro</button>
+</div></div>
+
+<div class="popup" id="sendBox" style="display:none"><div class="box">
+<h2>📤 Coins Bhejo</h2>
+<p>Tumhary coins: <b><span id="sendCoins">0</span></b></p>
+<input id="sendAmount" type="number" placeholder="Kitny coins bhejna hai">
+<button class="big" onclick="makeSendCode()">Code Banao</button>
+<p id="sendCode" style="font-size:26px;font-weight:bold;word-break:break-all"></p>
+<p>Ye code dost ko bhej do, wo game me likhy ga to coins mil jayen gy</p>
+<button class="big" onclick="hide('sendBox')">Band Kro</button>
+</div></div>
+
+<div class="popup" id="adminBox" style="display:none"><div class="box">
+<h2>👑 Admin Panel</h2>
+<p><b>MALIK</b><br>Coins: <span id="adminCoins">0</span></p>
+<p style="font-size:20px">🏦 Admin Wallet (5%): <b><span id="adminWallet">0</span></b> coins</p>
+<button class="big" onclick="adminUnlimited()">♾️ Unlimited Coins</button>
+<input id="adminAmount" type="number" placeholder="Coins likho">
+<button class="big" onclick="adminAdd(1)">➕ Coins Do</button>
+<button class="big" onclick="adminAdd(-1)">➖ Coins Kato</button>
+<hr>
+<h3>🎁 Giveaway Code Banao</h3>
+<input id="codeAmount" type="number" placeholder="Code ky coins">
+<button class="big" onclick="makeCode()">Code Banao</button>
+<p id="newCode" style="font-size:24px;font-weight:bold"></p>
+<hr>
+<h3>👥 Sab Khilari (<span id="userCount">0</span>)</h3>
+<div id="userList"></div>
+<button class="big" onclick="hide('adminBox')">Band Kro</button>
+</div></div>
+
+<div id="home">
+<div class="top">
+<div class="pill">👤 <span id="playerLabel">Player</span></div>
+<div class="pill">🪙 <span id="coins">500</span></div>
+<div class="pill">💎 45</div>
+</div>
+<img class="logo" src="daanagoti2027.png" alt="DaanaGoti 2027 MALIK" onerror="this.style.display='none'">
 <h1>DaanaGoti</h1>
-<p>2 Daany, tez game!</p>
-<div id="track"></div>
-<p>Ghar me gotiyan (click kro):</p>
-<div id="home"></div>
-<div id="dice">? ?</div>
-<button class="main" onclick="roll()">Daany Phenko</button>
-<p id="msg">Pehly daany phenko</p>
+<div class="owner" onclick="secretTap()">★ MALIK ★</div>
+<div class="menu">
+<button class="card orange" onclick="openBet()">🎲<br>2 &amp; 4 Players</button>
+<button class="card purple" onclick="startGame()">👥<br>Team</button>
+<button class="card green" onclick="startGame()">🏆<br>Tournament</button>
+<button class="card blue" onclick="openRoom()">🏠<br>Private Room</button>
+</div>
+<button class="big" onclick="openSend()">📤 Coins Bhejo</button>
+<br>
+<input id="redeem" placeholder="🎁 Code likho, coins lo">
+<br><button class="big" onclick="useCode()">Code Sy Coins Lo</button>
+<p>🎁 Events &nbsp; 🎮 Game Hub &nbsp; ⚔️ Battle &nbsp; 💬 Chat</p>
+</div>
+
+<div id="game">
+<button class="pill" onclick="backHome()">⬅ Wapis</button>
+<div id="potBar"></div>
+<div id="wrap"><div id="board"></div>
+<div id="centerName"><div class="crown">👑</div><div class="name">MALIK</div></div>
+</div>
+<div id="dice">🎲 🎲</div>
+<button class="big" onclick="roll()">Daany Phenko</button>
+<p id="msg">Laal ki baari hai</p>
+</div>
+
 <script>
-let pos=[-1,-1,-1,-1],total=0,six=false,turn=false;
+let savedCoins=localStorage.getItem("coins");
+let coins=savedCoins===null?500:+savedCoins;
+let adminWallet=+localStorage.getItem("adminWallet")||0;
+let day=+localStorage.getItem("day")||1;
+let codes=JSON.parse(localStorage.getItem("codes")||"{}");
+let usedCodes=JSON.parse(localStorage.getItem("usedCodes")||"[]");
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+let playerName=localStorage.getItem("playerName")||"";
+let playerId=localStorage.getItem("playerId")||"";
+let rewards=[500,800,1000,1200,1500,2000,5000];
+let currentBet=0,currentPot=0,activePlayers=[0,1,2,3],gameOver=false;
+function save(){
+  localStorage.setItem("coins",coins);
+  localStorage.setItem("adminWallet",adminWallet);
+  localStorage.setItem("codes",JSON.stringify(codes));
+  localStorage.setItem("usedCodes",JSON.stringify(usedCodes));
+  localStorage.setItem("users",JSON.stringify(users));
+  syncMyUser();showCoins();
+}
+function syncMyUser(){
+  if(!playerId)return;
+  let me=users.find(u=>u.id==playerId);
+  if(me){me.name=playerName;me.coins=coins;}
+  localStorage.setItem("users",JSON.stringify(users));
+}
+function registerPlayer(){
+  let n=document.getElementById("playerNameInput").value.trim();
+  if(!n)return alert("Naam likho");
+  playerName=n;
+  playerId="ID-"+Math.floor(1000+Math.random()*9000);
+  localStorage.setItem("playerName",playerName);
+  localStorage.setItem("playerId",playerId);
+  users.push({id:playerId,name:playerName,coins:coins,date:new Date().toLocaleDateString()});
+  save();showPlayer();hide("registerBox");
+  alert("Khush Amdeed "+playerName+"!\nTumhari ID: "+playerId+"\n500 coins mil gaye");
+}
+function showPlayer(){
+  document.getElementById("playerLabel").innerText=playerName?playerName+" ("+playerId+")":"Player";
+}
+function coinText(){return coins>=999999999?"∞":coins;}
+function showCoins(){
+  document.getElementById("coins").innerText=coinText();
+  document.getElementById("adminCoins").innerText=coinText();
+  document.getElementById("sendCoins").innerText=coinText();
+  document.getElementById("betCoins").innerText=coinText();
+  document.getElementById("adminWallet").innerText=adminWallet;
+}
+function hide(id){document.getElementById(id).style.display="none";}
+function showDays(){
+  let d=document.getElementById("days");d.innerHTML="";
+  rewards.forEach((r,i)=>{
+    let x=document.createElement("div");
+    x.className="day"+(i+1<day?" done":i+1==day?" today":"");
+    x.innerHTML="Day "+(i+1)+"<br>"+(i+1<day?"✅":"🪙")+"<br>"+r;
+    d.appendChild(x);
+  });
+}
+function collect(){
+  let t=new Date().toDateString();
+  if(localStorage.getItem("last")!=t){
+    if(coins<999999999)coins+=rewards[day-1];
+    localStorage.setItem("last",t);
+    day=day>=7?1:day+1;
+    localStorage.setItem("day",day);
+    save();alert("Mubarak! Coins mil gaye");
+  }
+  hide("popup");showCoins();
+  if(!playerName)document.getElementById("registerBox").style.display="flex";
+}
+let taps=0,tapTimer=null;
+function secretTap(){
+  taps++;clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>taps=0,2000);
+  if(taps>=5){taps=0;openAdmin();}
+}
+function showUsers(){
+  document.getElementById("userCount").innerText=users.length;
+  let list=document.getElementById("userList");list.innerHTML="";
+  if(!users.length){list.innerHTML="<p>Abhi koi khilari nahi</p>";return;}
+  users.forEach(u=>{
+    let row=document.createElement("div");row.className="userRow";
+    row.innerHTML="👤 <b>"+u.name+"</b><br>🆔 "+u.id+"<br>🪙 "+(u.coins>=999999999?"∞":u.coins)+"<br>📅 "+u.date;
+    list.appendChild(row);
+  });
+}
+function openAdmin(){
+  let u=prompt("Username likho");
+  if(u===null)return;
+  let p=prompt("Password likho");
+  if(u=="tayyab"&&p=="tayyab@36"){
+    document.getElementById("adminBox").style.display="flex";
+    showCoins();showUsers();
+  }
+  else alert("Username ya Password ghalat hai");
+}
+function adminUnlimited(){coins=999999999;save();showUsers();alert("♾️ Unlimited Coins ho gaye!");}
+function adminAdd(sign){
+  let a=+document.getElementById("adminAmount").value;
+  if(!a)return alert("Coins likho");
+  coins=Math.max(0,coins+sign*a);save();showUsers();
+  alert("Ho gaya, ab coins: "+coinText());
+}
+function makeCode(){
+  let a=+document.getElementById("codeAmount").value;
+  if(!a)return alert("Code ky coins likho");
+  let code="MT-"+Math.floor(1000+Math.random()*9000);
+  codes[code]=a;save();
+  document.getElementById("newCode").innerText=code+" = "+a+" coins";
+}
+function openSend(){
+  document.getElementById("sendCode").innerText="";
+  document.getElementById("sendBox").style.display="flex";
+  showCoins();
+}
+function checkNum(amount,rand){return (amount*7+rand*13+36)%10000;}
+function makeSendCode(){
+  let a=Math.floor(+document.getElementById("sendAmount").value);
+  if(!a||a<=0)return alert("Coins likho");
+  if(coins<999999999&&a>coins)return alert("Itny coins nahi hain");
+  if(coins<999999999)coins-=a;
+  let rand=Math.floor(100+Math.random()*900);
+  let code="SEND"+a+"-"+rand+"-"+checkNum(a,rand);
+  save();
+  document.getElementById("sendCode").innerText=code;
+}
+function useCode(){
+  let c=document.getElementById("redeem").value.trim().toUpperCase();
+  if(usedCodes.includes(c))return alert("Ye code use ho chuka hai");
+  let m=c.match(/^SEND(\d+)-(\d+)-(\d+)$/);
+  if(m){
+    let amount=+m[1],rand=+m[2],check=+m[3];
+    if(checkNum(amount,rand)==check){
+      if(coins<999999999)coins+=amount;
+      usedCodes.push(c);save();
+      alert(amount+" coins mil gaye! 🎉");
+      return;
+    }
+    return alert("Code ghalat hai");
+  }
+  if(codes[c]){
+    if(coins<999999999)coins+=codes[c];
+    alert(codes[c]+" coins mil gaye");
+    delete codes[c];save();
+  }
+  else alert("Code ghalat hai ya use ho chuka hai");
+}
+function openRoom(){
+  document.getElementById("roomCode").innerText=Math.floor(100000+Math.random()*900000);
+  document.getElementById("roomBox").style.display="flex";
+}
+function joinRoom(){
+  let c=document.getElementById("joinCode").value;
+  if(c.length==6){hide("roomBox");startGame();}
+  else alert("6 number ka code likho");
+}
+function openBet(){
+  document.getElementById("betBox").style.display="flex";
+  showCoins();
+}
+function startCustomBet(){
+  let bet=Math.floor(+document.getElementById("customBet").value);
+  if(!bet||bet<10)return alert("Kam sy kam 10 ki bet lagao");
+  if(bet>1000000)return alert("Zyada sy zyada 1M ki bet lag sakti hai");
+  startBetGame(bet);
+}
+function resetBoard(){
+  pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+  turnP=activePlayers[0];rolled=false;gameOver=false;
+}
+function startBetGame(bet){
+  if(bet>0&&coins<999999999&&coins<bet)return alert("Coins kam hain, bet nahi lag sakti");
+  currentBet=bet;
+  currentPot=bet*2;
+  if(bet>0&&coins<999999999)coins-=bet;
+  activePlayers=[0,2];
+  hide("betBox");save();resetBoard();
+  document.getElementById("home").style.display="none";
+  document.getElementById("game").style.display="block";
+  document.getElementById("potBar").innerText=bet>0?("💰 Pot: "+currentPot+" coins | Jeetny waly ko: "+Math.floor(currentPot*0.95)):"Bina Bet Game";
+  document.getElementById("msg").innerText="Laal (Tum) ki baari hai";
+  draw();
+}
+function startGame(){
+  currentBet=0;currentPot=0;activePlayers=[0,1,2,3];resetBoard();
+  document.getElementById("home").style.display="none";
+  document.getElementById("game").style.display="block";
+  document.getElementById("potBar").innerText="";
+  document.getElementById("msg").innerText="Laal ki baari hai";
+  draw();
+}
+function backHome(){
+  document.getElementById("home").style.display="block";
+  document.getElementById("game").style.display="none";
+  showCoins();
+}
+function finishGame(winner){
+  gameOver=true;
+  if(currentPot>0){
+    let commission=Math.floor(currentPot*0.05);
+    let prize=currentPot-commission;
+    adminWallet+=commission;
+    if(winner==0&&coins<999999999)coins+=prize;
+    save();
+    alert(names[winner]+" jeet gaya! 🏆\nPot: "+currentPot+"\nJeetny waly ko: "+prize+"\nAdmin Wallet me gaya (5%): "+commission);
+  }else{
+    alert(names[winner]+" jeet gaya! 🏆");
+  }
+  currentBet=0;currentPot=0;
+  document.getElementById("potBar").innerText="";
+}
+
+const cols=["#e63946","#1faa59","#f4c20d","#2471d3"];
+const names=["Laal","Hara","Peela","Neela"];
+const start=[1,14,27,40];
+let pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+let turnP=0,total=0,six=false,rolled=false;
+const path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
+const homeCol=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+const homePos=[[[1,1],[1,4],[4,1],[4,4]],[[1,10],[1,13],[4,10],[4,13]],[[10,10],[10,13],[13,10],[13,13]],[[10,1],[10,4],[13,1],[13,4]]];
+function cc(r,c){
+  if(r<6&&c<6)return"r";if(r<6&&c>8)return"g";
+  if(r>8&&c>8)return"y";if(r>8&&c<6)return"b";
+  if(r==7&&c>0&&c<6)return"r";if(c==7&&r>0&&r<6)return"g";
+  if(r==7&&c>8&&c<14)return"y";if(c==7&&r>8&&r<14)return"b";
+  if(r>=6&&r<=8&&c>=6&&c<=8)return"y";
+  return"w";
+}
+function at(p,j){
+  let v=pos[p][j];
+  if(v==-1)return homePos[p][j];
+  if(v>=56)return[7,7];
+  if(v>=51)return homeCol[p][v-51];
+  return path[(start[p]+v)%52];
+}
 function draw(){
-let t=document.getElementById("track");t.innerHTML="";
-for(let i=0;i<30;i++){
-let c=document.createElement("div");c.className="cell";c.innerText=i+1;
-pos.forEach((p,j)=>{if(p==i){let s=document.createElement("span");s.innerText=j+1;c.appendChild(s);}});
-t.appendChild(c);
-}
-let h=document.getElementById("home");h.innerHTML="";
-pos.forEach((p,j)=>{
-let b=document.createElement("button");b.className="goti";
-b.innerText=p==-1?(j+1):(p>=30?"★":j+1);
-b.onclick=()=>move(j);h.appendChild(b);
-});
-}
-function roll(){
-if(turn)return;
-let a=Math.floor(Math.random()*6)+1;
-let b=Math.floor(Math.random()*6)+1;
-total=a+b;six=(a==6||b==6);
-document.getElementById("dice").innerText=a+" "+b;
-turn=true;
-document.getElementById("msg").innerText=a+" + "+b+" = "+total+" - goti pr click kro";
-let can=pos.some(p=>p>=0&&p<30)||six;
-if(!can){document.getElementById("msg").innerText="Koi 6 nahi aya! Dobara phenko";turn=false;}
-}
-function move(j){
-if(!turn)return;
-if(pos[j]==-1){
-if(!six){document.getElementById("msg").innerText="Bahir nikalny ky liye kisi daany pr 6 chahiye";return;}
-pos[j]=0;
-}else if(pos[j]<30){
-pos[j]+=total;
-if(pos[j]>=30)document.getElementById("msg").innerText="Goti "+(j+1)+" jeet gayi!";
-}
-turn=false;draw();
-if(pos.every(p=>p>=30))document.getElementById("msg").innerText="Mubarak! Charon gotiyan jeet gayin!";
-}
-draw();
-</script>
-</body>
-</html>
+  let b=document.getElementById("board");b.innerHTML="";
+  for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+    let d=document.createElement("div
