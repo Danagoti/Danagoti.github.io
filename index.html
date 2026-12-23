@@ -1,180 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DAANA GOTI LUDO 2027</title>
-<style>
-:root{--gold:#ffd66b;--dark:#101528;--panel:#1b2440;--muted:#aab4d0;--green:#19b77a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#34416e,#101528 65%);color:#fff;font-family:system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:18px 14px;text-align:center;background:linear-gradient(120deg,#171d35,#354777,#171d35);border-bottom:2px solid #d9aa48;box-shadow:0 5px 25px #0008}
-.logo{font-size:clamp(23px,5vw,38px);font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:0 3px 0 #75460c,0 0 18px #ffcf5c;cursor:pointer}
-.tag{color:#e8eaf4;font-size:12px;letter-spacing:3px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-button,.btn{border:0;border-radius:12px;padding:10px 14px;background:linear-gradient(145deg,#ffdf83,#d99b2c);color:#271a05;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #895b16}
-button:active{transform:translateY(2px);box-shadow:0 2px 0 #895b16}
-button.secondary{background:#344267;color:white;box-shadow:0 4px 0 #1a2441}
-button.danger{background:#bd4355;color:white;box-shadow:0 4px 0 #702431}
-main{max-width:1100px;margin:auto;padding:12px}
-.panel{background:linear-gradient(145deg,#222d4c,#151d34);border:1px solid #53638d;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 28px #0005}
-h2{color:var(--gold);margin:0 0 12px}h3{margin:8px 0;color:#f7d98a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #61729d;background:#10182d;color:white;margin:5px 0 12px}
-.small{font-size:12px;color:var(--muted)}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#10182d;padding:9px 13px;border-radius:20px;border:1px solid #53638d}
-.hidden{display:none!important}
-#boardWrap{max-width:540px;margin:12px auto;text-align:center}
-#board{width:min(92vw,500px);aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#f2e8d0;border:8px solid #c38a30;border-radius:15px;box-shadow:0 12px 28px #0009;overflow:hidden;position:relative}
-.cell{border:1px solid #c9c0ad;display:flex;align-items:center;justify-content:center;color:#222;font-size:clamp(8px,2vw,15px);font-weight:900}
-.red{background:#ed5b62}.green{background:#4bc98b}.yellow{background:#f4d34f}.blue{background:#65a9ef}
-.safe{background:#fff4ce}.path{background:#fff}.center{background:conic-gradient(#ed5b62 0 25%,#4bc98b 0 50%,#f4d34f 0 75%,#65a9ef 0);color:#fff;font-size:clamp(12px,3vw,22px)}
-.home{font-size:clamp(8px,2vw,12px);color:#fff;text-shadow:0 1px 2px #000}
-.piece{display:inline-flex;width:72%;height:72%;border-radius:50%;align-items:center;justify-content:center;color:white;border:2px solid #fff;box-shadow:0 2px 4px #0008;font-size:10px}
-#dice{font-size:54px;background:#fff;color:#17203a;border-radius:15px;width:78px;height:78px;margin:10px auto;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #d6a943,0 6px 12px #0006}
-.playerline{display:flex;justify-content:space-between;align-items:center;padding:8px;background:#10182d;border-radius:10px;margin:5px 0}
-.card{background:#10182d;border:1px solid #46577f;border-radius:14px;padding:12px}
-footer{text-align:center;padding:24px;color:#9ba8c8;font-size:12px}
-#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#f5d477;color:#201706;padding:11px 18px;border-radius:20px;font-weight:800;display:none;z-index:9}
-</style>
-</head>
-<body>
-<header>
- <div class="logo" id="secretLogo" title="DAANA GOTI LUDO">🦁 DAANA GOTI LUDO 2027 🦁</div>
- <div class="tag">PLAY • ENJOY • FRIENDSHIP</div>
-</header>
-<nav>
- <button onclick="show('home')">Home</button><button onclick="show('game')">Play Ludo</button>
- <button onclick="show('diceShop')">Dice Collection</button><button onclick="show('friends')">Friends</button>
- <button onclick="show('chat')">Chat Room</button><button onclick="show('profile')">Profile</button>
- <button onclick="show('leaderboard')">Leaderboard</button>
-</nav>
-<main>
-<section id="home" class="panel">
- <h2>Welcome to Daana Goti Ludo!</h2>
- <p>اپنا گیم شروع کریں، دوستوں کے ساتھ کھیلیں اور مفت ورچوئل کوائنز حاصل کریں۔</p>
- <div class="stats"><span class="pill">🪙 Coins: <b id="coinTop">500</b></span><span class="pill">🆔 Player Code: <b id="codeTop">DG-1001</b></span><span class="pill">🏆 Wins: <b id="winsTop">0</b></span></div>
- <div class="grid" style="margin-top:15px">
-  <div class="card"><h3>🎲 Play Ludo</h3><p class="small">2–4 players, local pass-and-play.</p><button onclick="show('game')">Start Game</button></div>
-  <div class="card"><h3>🎨 Dice Collection</h3><p class="small">Choose a dice design.</p><button onclick="show('diceShop')">Open Collection</button></div>
-  <div class="card"><h3>👑 Player Zone</h3><p class="small">Profile, friends and leaderboard.</p><button onclick="show('profile')">My Profile</button></div>
- </div>
- <p class="small">Note: Online rooms and cross-device play need a connected server. This standalone file saves local demo data in this browser.</p>
-</section>
-
-<section id="game" class="panel hidden">
- <h2>🎲 Ludo Arena</h2>
- <div class="grid">
-  <div><label>Players</label><select id="playerCount"><option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option></select></div>
-  <div><label>Game mode</label><select id="gameMode"><option>Offline - Local Players</option><option>Play vs Computer (demo)</option></select></div>
- </div>
- <button onclick="newGame()">New Game</button>
- <div id="boardWrap">
-  <div class="stats" id="turnInfo"><span class="pill">Current: Red</span><span class="pill">Roll a 6 to leave home</span></div>
-  <div id="board" aria-label="Ludo board"></div>
-  <div id="dice">⚄</div>
-  <button id="rollBtn" onclick="rollDice()">ROLL DICE</button>
-  <p class="small">Roll a 6 to bring a token out. Tap one of your highlighted tokens to move. This is a simplified local playable Ludo demo.</p>
-  <div id="players"></div>
- </div>
-</section>
-
-<section id="diceShop" class="panel hidden">
- <h2>🎨 Dice Collection</h2><p class="small">Select a free dice style.</p>
- <div class="grid" id="diceOptions"></div>
-</section>
-
-<section id="profile" class="panel hidden">
- <h2>👤 Player Profile</h2>
- <label>Player name</label><input id="playerName" maxlength="20" placeholder="Enter your name">
- <label>Player Code</label><input id="playerCode" disabled>
- <button onclick="saveProfile()">Save Profile</button>
- <div class="stats" style="margin-top:12px"><span class="pill">🪙 <b id="profileCoins">500</b> Coins</span><span class="pill">🏆 <b id="profileWins">0</b> Wins</span></div>
- <hr style="border-color:#53638d;margin:18px 0">
- <h3>Login / Signup (local demo)</h3><input id="authName" placeholder="Username"><input id="authPass" type="password" placeholder="Password">
- <button onclick="localSignup()">Create Local Profile</button>
- <p class="small">یہ صرف اسی براؤزر میں ڈیمو پروفائل بناتا ہے؛ حقیقی اکاؤنٹس کے لیے محفوظ سرور درکار ہے۔</p>
-</section>
-
-<section id="friends" class="panel hidden">
- <h2>👥 Friends & Invite</h2><label>Friend Player Code</label><input id="friendCode" placeholder="DG-1002">
- <button onclick="addFriend()">Add Friend</button><div id="friendList"></div>
- <p class="small">دوستوں کو ان کا Player Code بھیج کر اس ڈیمو میں شناخت کر سکتے ہیں۔</p>
-</section>
-
-<section id="chat" class="panel hidden">
- <h2>💬 Chat Room</h2><div id="chatMessages" class="card" style="min-height:120px;max-height:240px;overflow:auto"></div>
- <input id="chatInput" maxlength="180" placeholder="Write a friendly message">
- <button onclick="sendChat()">Send Message</button>
- <p class="small">یہ مقامی ڈیمو چیٹ ہے، دوسرے موبائلز تک پیغام پہنچانے کے لیے سرور درکار ہے۔</p>
-</section>
-
-<section id="leaderboard" class="panel hidden">
- <h2>🏆 Leaderboard</h2><div id="leaderRows" class="card"> ابھی کوئی ریکارڈ نہیں۔</div>
-</section>
-
-<section id="admin" class="panel hidden">
- <h2>👑 Secret Admin Panel</h2><p class="small">Owner: Malik Tayyab</p>
- <div class="grid">
-  <div class="card"><h3>Player Coin Transfer</h3><label>Recipient Player Code</label><input id="transferCode" placeholder="DG-1002"><label>Amount (free demo coins)</label><input id="transferAmount" type="number" min="1" max="100000" placeholder="100"><button onclick="transferCoins()">Transfer Coins</button></div>
-  <div class="card"><h3>Room & Chat Controls</h3><button class="secondary" onclick="clearChat()">Clear Local Chat</button><button class="secondary" onclick="toast('Room tools are demo-only')">Room Settings</button></div>
-  <div class="card"><h3>Reports & Player Controls</h3><input id="reportText" placeholder="Report note"><button class="secondary" onclick="saveReport()">Save Report</button><div id="reports"></div></div>
- </div>
- <h3>Coin Transfer History</h3><div id="transferHistory" class="card"></div>
- <p class="small">Security warning: HTML/JavaScript میں رکھا ہوا Admin password خفیہ نہیں رہ سکتا۔ حقیقی ایپ میں Admin authentication اور coin transfers سرور پر validate ہونے چاہئیں۔</p>
-</section>
-</main>
-<footer>DAANA GOTI LUDO 2027 • Made for fun • Virtual coins have no cash value</footer>
-<div id="toast"></div>
+<title>DaanaGoti MALIK</title><style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}body{font-family:sans-serif;text-align:center;background:linear-gradient(#0a5c36,#063d24);color:#fff;margin:0;padding:12px;min-height:100vh}
+h1{font-size:44px;margin:6px}.pill{background:#0007;border-radius:25px;padding:9px 15px;font-weight:bold;color:#fff;border:0}
+.logo{width:100%;max-width:440px;border-radius:20px;border:3px solid #ffd700;margin-top:12px;box-shadow:0 8px 24px #0009}
+#splash{position:fixed;inset:0;background:#021f12;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hato .2s ease 3s forwards}
+@keyframes hato{to{opacity:0;visibility:hidden}}
+#splash img{width:min(94vw,430px);max-height:76vh;object-fit:contain;border-radius:24px;border:4px solid #ffd700}
+.top{display:flex;justify-content:space-between;max-width:440px;margin:auto}.row{display:flex;gap:8px;max-width:440px;margin:12px auto}
+.btn{flex:1;border:3px solid #ffd700;background:#0007;color:#fff;border-radius:16px;padding:13px 2px;font-size:16px;font-weight:bold}
+.btn.on{background:#ffd700;color:#5b3200}.hb{flex:1;border:4px solid transparent;color:#fff;border-radius:16px;padding:13px 2px;font-size:16px;font-weight:bold}
+.hb.on{border-color:#ffd700;box-shadow:0 0 16px #ffd700}
+#h0{background:#d90429}#h1{background:#06a94d}#h2{background:#f7b801;color:#5b3200}#h3{background:#1256d6}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:14px auto}
+.card{border:0;border-radius:20px;padding:25px 8px;font-size:20px;font-weight:bold;color:#fff}
+.big{background:linear-gradient(#ffe259,#ffa751);border:0;width:88%;max-width:440px;padding:15px;font-size:20px;font-weight:bold;border-radius:30px;margin-top:10px;color:#5b3200}
+#game{display:none}.players{display:flex;gap:8px;max-width:480px;margin:6px auto}
+.pbox{flex:1;border-radius:14px;padding:8px 4px;font-weight:bold;background:#0007;border:3px solid transparent}
+.pbox.turn{border-color:#ffd700;box-shadow:0 0 14px #ffd700}
+#wrap{position:relative;width:min(97vw,500px);margin:6px auto;border:4px solid #d4af37;border-radius:18px;overflow:hidden;background:#fff}
+#board{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:100%;aspect-ratio:1}
+.tray{position:absolute;z-index:5;width:50px;height:50px;border-radius:14px;background:radial-gradient(circle,#3a2a00,#120c00);border:3px solid #d4af37}
+.tray.turn{border-color:#ffd700;box-shadow:0 0 18px #ffd700}
+#t0{top:0;left:0}#t1{top:0;right:0}#t2{bottom:22px;right:0}#t3{bottom:22px;left:0}
+#dice{position:absolute;z-index:6;width:42px;height:42px;background:#fff;border:3px solid #d4af37;border-radius:11px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;gap:2px}
+.dot{width:100%;aspect-ratio:1;border-radius:50%}.dot.on{background:#111}.dot.red{background:#e63946}
+#center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;background:radial-gradient(circle,#3a2a00,#000 72%);border-radius:50%;border:4px solid #d4af37;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;line-height:1}
+#center b{font-family:Georgia,serif;font-style:italic;font-size:clamp(22px,6.5vw,36px);color:#ffd700}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #999;background:#fffdf4}
+.star{position:absolute;color:#b8860b}.r{background:#e63946}.g{background:#0faa4d}.y{background:#f4c20d}.b{background:#1256d6}
+.hR,.hG,.hY,.hB,.in{border:0}.hR{background:#d90429}.hG{background:#06a94d}.hY{background:#f7b801}.hB{background:#1256d6}.in{background:#fff}
+.spot{background:#fff;border-radius:50%;width:98%;height:98%;display:flex;align-items:center;justify-content:center}
+.goti{position:relative;z-index:2;width:92%;aspect-ratio:1;border-radius:50%;border:2px solid #fff8dc;padding:0}
+.can{outline:3px solid #ffd700}#msg{font-size:19px;font-weight:bold;color:#ffe259}
+</style></head><body>
+<div id="splash" onclick="this.style.display='none'">
+<img src="board.png" onerror="this.src='logo.png'">
+<div style="font-size:60px">👑</div><h1 style="color:#ffd700">DaanaGoti</h1><p>👑 MALIK 👑</p></div>
+<div id="home">
+<div class="top"><div class="pill">👤 Player</div><div class="pill">🪙 <span id="coins">500</span></div></div>
+<img class="logo" src="logo.png" onerror="this.style.display='none'">
+<div style="font-size:54px">👑</div><h1>DaanaGoti</h1>
+<div style="color:#ffd700;font-weight:bold;letter-spacing:4px">★ MALIK ★</div>
+<button class="pill" style="margin-top:10px;background:#ffd700;color:#5b3200" onclick="secretTap()">👑 Admin</button>
+<p><b>🏠 Apna Ghar Select Kro</b></p>
+<div class="row">
+<button class="hb on" id="h0" onclick="setHome(0)">🔴 Laal</button>
+<button class="hb" id="h1" onclick="setHome(1)">🟢 Hara</button>
+<button class="hb" id="h2" onclick="setHome(2)">🟡 Peela</button>
+<button class="hb" id="h3" onclick="setHome(3)">🔵 Neela</button></div>
+<div class="row">
+<button class="btn on" id="tc" onclick="setType('classic')">👑 Classic</button>
+<button class="btn" id="ta" onclick="setType('arrow')">➡️ Arrow</button>
+<button class="btn" id="tq" onclick="setType('quick')">⚡ Quick</button></div>
+<div class="menu">
+<button class="card" style="background:#f07d00" onclick="start('single')">👤<br>Single</button>
+<button class="card" style="background:#7b2ff7" onclick="start('computer')">🤖<br>Computer</button>
+<button class="card" style="background:#1faa59" onclick="start('team')">👥<br>Team</button>
+<button class="card" style="background:#2471d3" onclick="start('four')">🎲<br>4 Single</button></div>
+<button class="big" onclick="bet()">🏆 Bet Match Computer Sy</button>
+<div class="row">
+<button class="btn" onclick="sendCoins()">📤 Coins Bhejo</button>
+<button class="btn" onclick="useCode()">🎁 Code Lagao</button></div>
+</div>
+<div id="game">
+<button class="pill" onclick="location.reload()">⬅ Wapis</button>
+<div id="pot" style="color:#ffd700;font-weight:bold;font-size:19px;margin:8px"></div>
+<div class="players"><div class="pbox" id="p0"></div><div class="pbox" id="p1"></div></div>
+<div id="wrap"><div id="board"></div>
+<div id="center"><div>👑</div><b>Malik</b><div style="color:#ffd700">★ ★ ★</div></div>
+<div class="tray" id="t0"></div><div class="tray" id="t1"></div><div class="tray" id="t2"></div><div class="tray" id="t3"></div>
+<div id="dice" onclick="roll()"></div></div>
+<div class="players"><div class="pbox" id="p3"></div><div class="pbox" id="p2"></div></div>
+<p id="msg"></p></div>
 <script>
-const KEY='daana_goti_ludo_2027_demo';
-const defaultData={name:'Malik Player',code:'DG-1001',coins:500,wins:0,friends:[],chat:[],transfers:[],reports:[],dice:'Classic'};
-let data={...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')};
-function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
-function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='friends')renderFriends();if(id==='chat')renderChat();if(id==='leaderboard')renderLeaderboard();if(id==='admin')renderAdmin()}
-function refresh(){['coinTop','profileCoins'].forEach(id=>document.getElementById(id).textContent=data.coins);['winsTop','profileWins'].forEach(id=>document.getElementById(id).textContent=data.wins);document.getElementById('codeTop').textContent=data.code;document.getElementById('playerName').value=data.name;document.getElementById('playerCode').value=data.code}
-function saveProfile(){data.name=document.getElementById('playerName').value.trim()||'Player';save();toast('Profile saved')}
-function localSignup(){let n=document.getElementById('authName').value.trim(),p=document.getElementById('authPass').value;if(!n||p.length<4){toast('Enter username and password (4+ characters)');return}data.name=n;save();toast('Local profile created')}
-function addFriend(){let c=document.getElementById('friendCode').value.trim().toUpperCase();if(!c||c===data.code){toast('Enter another Player Code');return}if(!data.friends.includes(c))data.friends.push(c);save();renderFriends();toast('Friend code added')}
-function renderFriends(){document.getElementById('friendList').innerHTML=data.friends.length?data.friends.map(x=>'<div class="playerline">👤 '+safe(x)+' <span>Friend</span></div>').join(''):'<p class="small">No friends added yet.</p>'}
-function sendChat(){let v=document.getElementById('chatInput').value.trim();if(!v)return;data.chat.push({name:data.name,msg:v});document.getElementById('chatInput').value='';save();renderChat()}
-function renderChat(){document.getElementById('chatMessages').innerHTML=data.chat.map(m=>'<p><b>'+safe(m.name)+':</b> '+safe(m.msg)+'</p>').join('')||'<span class="small">No messages yet.</span>'}
-function clearChat(){data.chat=[];save();renderChat();toast('Local chat cleared')}
-function renderLeaderboard(){document.getElementById('leaderRows').innerHTML='<div class="playerline"><b>'+safe(data.name)+'</b><span>🏆 '+data.wins+' wins</span></div><p class="small">Local leaderboard preview. Global rankings need an online server.</p>'}
-function renderAdmin(){document.getElementById('transferHistory').innerHTML=data.transfers.map(t=>'<p>'+safe(t.to)+' — '+t.amount+' coins <span class="small">('+safe(t.date)+')</span></p>').join('')||'No transfers yet.';document.getElementById('reports').innerHTML=data.reports.map(s=>'<p>'+safe(s)+'</p>').join('')||'No reports.'}
-function transferCoins(){let code=document.getElementById('transferCode').value.trim().toUpperCase(),amt=Number(document.getElementById('transferAmount').value);if(!code||!Number.isInteger(amt)||amt<1||amt>100000){toast('Enter valid Player Code and amount');return}data.transfers.push({to:code,amount:amt,date:new Date().toLocaleString()});save();renderAdmin();toast('Demo transfer recorded for '+code)}
-function saveReport(){let r=document.getElementById('reportText').value.trim();if(!r)return;data.reports.push(r);document.getElementById('reportText').value='';save();renderAdmin();toast('Report saved locally')}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const diceStyles=[['Classic','⚄'],['Gold','🎲'],['Royal','👑'],['Fire','🔥'],['Diamond','💎'],['Lion','🦁']];
-function renderDice(){document.getElementById('diceOptions').innerHTML=diceStyles.map(([n,e])=>'<div class="card"><div style="font-size:42px">'+e+'</div><b>'+n+'</b><p><button onclick="chooseDice(\''+n+'\')">'+(data.dice===n?'Selected':'Select Free')+'</button></p></div>').join('');}
-function chooseDice(n){data.dice=n;save();renderDice();toast(n+' dice selected')}
-document.getElementById('secretLogo').addEventListener('click',()=>{let u=prompt('Admin username');if(u===null)return;let p=prompt('Admin password');if(u==='tayyab'&&p==='tayyab@36ho'){show('admin')}else toast('Access denied')});
-
-const colors=['red','green','yellow','blue'],names=['Red','Green','Yellow','Blue'];
-let game={count:4,turn:0,die:1,pieces:[],rolled:false,active:false};
-function newGame(){game.count=Number(document.getElementById('playerCount').value);game.turn=0;game.die=1;game.rolled=false;game.active=true;game.pieces=Array.from({length:game.count},()=>[-1,-1,-1,-1]);renderBoard();toast('New local game started')}
-function cell(r,c,cl='',txt=''){return '<div class="cell '+cl+'" style="grid-row:'+(r+1)+';grid-column:'+(c+1)+'">'+txt+'</div>'}
-function renderBoard(){
- let b=document.getElementById('board'),a='';
- for(let r=0;r<15;r++)for(let c=0;c<15;c++){
-  let cl='',txt='';
-  if(r<6&&c<6){cl='red';if(r===2&&c===2)txt='● ●<br>● ●'}
-  else if(r<6&&c>8){cl='green';if(r===2&&c===12)txt='● ●<br>● ●'}
-  else if(r>8&&c<6){cl='blue';if(r===12&&c===2)txt='● ●<br>● ●'}
-  else if(r>8&&c>8){cl='yellow';if(r===12&&c===12)txt='● ●<br>● ●'}
-  else if(r>=6&&r<=8&&c>=6&&c<=8){cl='center';txt=(r===7&&c===7)?'★':''}
-  else if((r===6||r===8)&&(c>=1&&c<=5||c>=9&&c<=13)||(c===6||c===8)&&(r>=1&&r<=5||r>=9&&r<=13)){cl='path'}
-  else if(r===7||c===7){cl='safe'}
-  let piecesHere=[];game.pieces.forEach((arr,pi)=>arr.forEach((pos,gi)=>{if(pos>=0&&pos<52&&pos===((r*15+c)%52))piecesHere.push('<span class="piece '+colors[pi]+'">'+(pi+1)+'</span>')}));
-  a+=cell(r,c,cl,txt||piecesHere.join(''));
- }
- b.innerHTML=a;
- document.getElementById('dice').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][game.die-1];
- document.getElementById('turnInfo').innerHTML='<span class="pill">Current: '+names[game.turn]+'</span><span class="pill">'+(game.rolled?'Choose a token':'Roll the dice')+'</span>';
- document.getElementById('players').innerHTML=names.slice(0,game.count).map((n,i)=>'<div class="playerline"><b>'+n+'</b><span>'+game.pieces[i].filter(x=>x===51).length+'/4 home</span></div>').join('');
-}
-function rollDice(){if(!game.active)newGame();if(game.rolled){toast('Move a token first');return}game.die=Math.floor(Math.random()*6)+1;game.rolled=true;renderBoard();toast('You rolled '+game.die+'. Choose a token number.');let choice=prompt(names[game.turn]+' player: choose token 1, 2, 3 or 4');if(choice!==null)movePiece(Number(choice)-1)}
-function movePiece(i){if(!game.active||!game.rolled||i<0||i>3){toast('Start a game and roll first');return}let pos=game.pieces[game.turn][i];if(pos===-1&&game.die!==6){toast('Need a 6 to leave home');game.rolled=false;game.turn=(game.turn+1)%game.count;renderBoard();return}game.pieces[game.turn][i]=pos===-1?0:Math.min(51,pos+game.die);game.rolled=false;if(game.pieces[game.turn][i]===51){toast(names[game.turn]+' token reached home!')}game.turn=(game.turn+1)%game.count;renderBoard()}
-newGame();renderDice();refresh();
-</script>
-</body>
-</html>
+function $(i){return document.getElementById(i)}
+var my=0,opp=2,type="classic",mode="single",active=[0,2],pot=0,over=false,six=0,pc=4;
+var coins=+localStorage.getItem("coins")||500,adminWallet=+localStorage.getItem("adminWallet")||0;
+var codes={},used=[];try{codes=JSON.parse(localStorage.getItem("codes")||"{}");used=JSON.parse(localStorage.getItem("used")||"[]")}catch(e){}
+function save(){localStorage.setItem("coins",coins);localStorage.setItem("adminWallet",adminWallet);
+localStorage.setItem("codes",JSON.stringify(codes));localStorage.setItem("used",JSON.stringify(used));
+$("coins").innerText=coins>=999999999?"∞":coins}
+save();
+function secretTap(){
+var u=prompt("Admin Username"),p=prompt("Admin Password");
+if(u!="tayyab"||p!="tayyab@36")return alert("Username ya Password ghalat hai");
+var a=prompt("👑 ADMIN PANEL\nCoins: "+(coins>=999999999?"∞":coins)+"\n🏦 Admin Wallet: "+adminWallet+"\n\nCoins likho, unlimited ky liye 999999999\nGiveaway code ky liye MT-1234:5000 likho");
+if(!a)return;
+if(a.indexOf(":")>0){var x=a.split(":");codes[x[0].toUpperCase()]=+x[1];alert("🎁 Code ban gaya: "+x[0].toUpperCase()+" = "+x[1]+" coins")}
+else{coins=+a;alert("Ab coins: "+(coins>=999999999?"∞":coins))}save()}
+function checkNum(a,r){return(a*7+r*13+36)%10000}
+function sendCoins(){var a=Math.floor(+prompt("Kitny coins bhejna hai?\nTumhary coins: "+(coins>=999999999?"∞":coins)));
+if(!a||a<=0)return;if(coins<999999999&&a>coins)return alert("Itny coins nahi hain");
+if(coins<999999999)coins-=a;var r=100+Math.floor(Math.random()*900);save();
+prompt("📤 Ye code dost ko bhej do, copy kr lo:","SEND"+a+"-"+r+"-"+checkNum(a,r))}
+function useCode(){var c=(prompt("🎁 Code likho")||"").trim().toUpperCase();if(!c)return;
+if(used.includes(c))return alert("Ye code use ho chuka hai");
+var m=c.match(/^SEND(\d+)-(\d+)-(\d+)$/);
+if(m){if(checkNum(+m[1],+m[2])!=+m[3])return alert("Code ghalat hai");
+coins+=+m[1];used.push(c);save();return alert(m[1]+" coins mil gaye 🎉")}
+if(codes[c]){coins+=codes[c];alert(codes[c]+" coins mil gaye 🎉");delete codes[c];save()}
+else alert("Code ghalat hai")}
+var names=["Laal","Hara","Peela","Neela"],icons=["🔴","🟢","🟡","🔵"],cols=["#ff1a1a","#00e64d","#ffd11a","#1a66ff"];
+var starts=[1,14,27,40],safe=[1,9,14,22,27,35,40,48],team=[0,1,0,1];
+var pos,turn=0,num=0,rolled=false,moving=false;
+var path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
+var hc=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+var hp=[[[2,2],[2,3],[3,2],[3,3]],[[2,11],[2,12],[3,11],[3,12]],[[11,11],[11,12],[12,11],[12,12]],[[11,2],[11,3],[12,2],[12,3]]];
+function setHome(p){my=p;opp=(p+2)%4;for(var i=0;i<4;i++)$("h"+i).className="hb"+(i==p?" on":"")}
+function setType(t){type=t;$("tc").className="btn"+(t=="classic"?" on":"");$("ta").className="btn"+(t=="arrow"?" on":"");$("tq").className="btn"+(t=="quick"?" on":"")}
+function bet(){var b=+prompt("Bet likho 10 sy 1000000 tak");if(!b||b<10||b>1000000)return alert("10 sy 1M tak");
+if(coins<999999999&&coins<b)return alert("Coins kam hain");if(coins<999999999)coins-=b;save();pot=b*2;start("computer")}
+function start(m){mode=m;opp=(my+2)%4;active=(m=="single"||m=="computer")?[my,opp]:
