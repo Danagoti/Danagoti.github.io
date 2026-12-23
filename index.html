@@ -6,7 +6,8 @@
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;text-align:center;background:linear-gradient(#0a5c36,#063d24);color:#fff;margin:0;padding:12px;min-height:100vh}
 h1{font-size:44px;margin:6px}.logo{width:180px;height:180px;object-fit:cover;border-radius:26px;border:3px solid #ffd700}
-#splash{position:fixed;inset:0;background:#021f12;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#splash{position:fixed;inset:0;background:#021f12;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hato .2s ease 3s forwards}
+@keyframes hato{to{opacity:0;visibility:hidden}}
 #splash img{width:min(82vw,330px);height:min(82vw,330px);object-fit:cover;border-radius:34px;border:4px solid #ffd700}
 .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pill{background:#0007;border-radius:25px;padding:9px 15px;font-weight:bold;color:#fff;border:0}
@@ -40,8 +41,9 @@ input{font-size:20px;text-align:center;padding:11px;border-radius:14px;border:2p
 #msg{font-size:19px;font-weight:bold;color:#ffe259;min-height:26px}
 </style></head><body>
 
-<div id="splash" onclick="splashOff()">
-<img src="logo.png" onerror="this.onerror=null;this.src='board.png'">
+<div id="splash" onclick="this.style.display='none';document.getElementById('popup').style.display='flex'">
+<img src="logo.png" onerror="this.style.display='none'">
+<div style="font-size:70px">👑</div>
 <h1 style="color:#ffd700">DaanaGoti</h1><p>👑 MALIK 👑</p><p>Tap kro 👆</p>
 </div>
 
@@ -74,9 +76,10 @@ input{font-size:20px;text-align:center;padding:11px;border-radius:14px;border:2p
 </div></div>
 
 <div id="home">
-<div class="top"><div class="pill">👤 <span id="player">Player</span></div>
+<div class="top"><div class="pill">👤 Player</div>
 <div class="pill">🪙 <span id="coins">500</span></div><div class="pill">💎 45</div></div>
-<img class="logo" src="logo.png" onerror="this.onerror=null;this.src='board.png'">
+<img class="logo" src="logo.png" onerror="this.style.display='none'">
+<div style="font-size:60px">👑</div>
 <h1>DaanaGoti</h1>
 <div style="color:#ffd700;font-weight:bold;letter-spacing:4px" onclick="secretTap()">★ MALIK ★</div>
 <button class="big" onclick="openMode()">🎲 Ludo Khelo</button>
@@ -112,17 +115,16 @@ var day=+localStorage.getItem("day")||1,adminWallet=+localStorage.getItem("admin
 var codes={};try{codes=JSON.parse(localStorage.getItem("codes")||"{}")}catch(e){}
 function save(){localStorage.setItem("coins",coins);localStorage.setItem("adminWallet",adminWallet);localStorage.setItem("codes",JSON.stringify(codes));showCoins()}
 function showCoins(){$("coins").innerText=coins>=999999999?"∞":coins;$("betCoins").innerText=coins>=999999999?"∞":coins}
-function splashOff(){$("splash").style.display="none";$("rewardText").innerText="Day "+day+" = "+(500+(day-1)*200)+" coins";show("popup")}
-setTimeout(function(){if($("splash").style.display!="none")splashOff()},2500);
+$("rewardText").innerText="Day "+day+" = "+(500+(day-1)*200)+" coins";
+setTimeout(function(){$("splash").style.display="none";if($("game").style.display!="block")show("popup")},3200);
 function collect(){var t=new Date().toDateString();if(localStorage.getItem("last")!=t){coins+=500+(day-1)*200;localStorage.setItem("last",t);day++;localStorage.setItem("day",day);save()}hide("popup")}
 function collectPlay(){collect();openMode()}
 function openMode(){hide("popup");show("modeBox")}
 function openBet(){showCoins();show("betBox")}
 var taps=0;
-function secretTap(){taps++;setTimeout(function(){taps=0},2000);if(taps>=5){taps=0;var u=prompt("Username"),p=prompt("Password");if(u=="tayyab"&&p=="tayyab@36"){var a=prompt("Coins likho, unlimited ky liye 999999999\nAdmin Wallet: "+adminWallet+"\nGiveaway code ky liye code:coins likho, maslan MT-1234:5000");if(a&&a.indexOf(":")>0){var x=a.split(":");codes[x[0]]=+x[1];alert("Code ban gaya: "+x[0])}else if(a){coins=+a}save()}else alert("Ghalat hai")}}
+function secretTap(){taps++;setTimeout(function(){taps=0},2000);if(taps>=5){taps=0;var u=prompt("Username"),p=prompt("Password");if(u=="tayyab"&&p=="tayyab@36"){var a=prompt("Coins likho, unlimited ky liye 999999999\nAdmin Wallet: "+adminWallet+"\nGiveaway code ky liye MT-1234:5000 likho");if(a&&a.indexOf(":")>0){var x=a.split(":");codes[x[0]]=+x[1];alert("Code ban gaya: "+x[0])}else if(a){coins=+a}save()}else alert("Ghalat hai")}}
 function useCode(){var c=$("redeem").value.trim().toUpperCase();if(codes[c]){coins+=codes[c];alert(codes[c]+" coins mil gaye");delete codes[c];save()}else alert("Code ghalat hai")}
 function customBet(){var b=Math.floor(+$("customBet").value);if(b<10||b>1000000)return alert("10 sy 1M tak");startBet(b)}
-
 var mode="four",active=[0,1,2,3],pot=0,over=false,six=0;
 var cols=["#ff1a1a","#00e64d","#ffd11a","#1a66ff"],names=["Laal","Hara","Peela","Neela"];
 var starts=[1,14,27,40],safe=[1,9,14,22,27,35,40,48],team=[0,1,0,1];
@@ -130,5 +132,55 @@ var pos,turn=0,diceNum=0,rolled=false,moving=false;
 var path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
 var homeCol=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
 var homePos=[[[2,2],[2,3],[3,2],[3,3]],[[2,11],[2,12],[3,11],[3,12]],[[11,11],[11,12],[12,11],[12,12]],[[11,2],[11,3],[12,2],[12,3]]];
-
-function startMode(m){mode=m;pot=
+function startMode(m){mode=m;pot=0;active=m=="single"?[0,2]:[0,1,2,3];begin(m=="single"?"👤 Single: Laal vs Peela":m=="team"?"👥 Team":"🎲 4 Single")}
+function startBet(b){if(coins<999999999&&coins<b)return alert("Coins kam hain");if(coins<999999999)coins-=b;save();mode="single";active=[0,2];pot=b*2;begin("💰 Pot: "+pot+" | Jeetny waly ko: "+Math.floor(pot*.95))}
+function begin(text){hide("modeBox");hide("betBox");hide("popup");$("splash").style.display="none";
+pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+turn=active[0];rolled=false;moving=false;over=false;six=0;
+$("home").style.display="none";$("game").style.display="block";$("pot").innerText=text;
+for(var p=0;p<4;p++){$("pbox"+p).style.display=active.includes(p)?"block":"none";$("tray"+p).style.display=active.includes(p)?"block":"none"}
+drawDice(6);draw();$("msg").innerText="Laal ki baari hai, dice pr tap kro";window.scrollTo(0,0)}
+function backHome(){$("home").style.display="block";$("game").style.display="none";showCoins()}
+function drawDice(n){var map={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};var d=$("dice");d.innerHTML="";for(var i=0;i<9;i++){var s=document.createElement("div");s.className="dot"+(map[n].includes(i)?(n==1?" red":" on"):"");d.appendChild(s)}}
+function cc(r,c){
+if(r<6&&c<6)return r>=1&&r<=4&&c>=1&&c<=4?"inner":"homeR";
+if(r<6&&c>8)return r>=1&&r<=4&&c>=10&&c<=13?"inner":"homeG";
+if(r>8&&c>8)return r>=10&&r<=13&&c>=10&&c<=13?"inner":"homeY";
+if(r>8&&c<6)return r>=10&&r<=13&&c>=1&&c<=4?"inner":"homeB";
+if(r==7&&c>0&&c<6)return"r";if(c==7&&r>0&&r<6)return"g";
+if(r==7&&c>8&&c<14)return"y";if(c==7&&r>8&&r<14)return"b";
+if(r==6&&c==1)return"r";if(r==1&&c==8)return"g";if(r==8&&c==13)return"y";if(r==13&&c==6)return"b";return""}
+function at(p,j){var v=pos[p][j];if(v==-1)return homePos[p][j];if(v>=56)return[7,7];if(v>=51)return homeCol[p][v-51];return path[(starts[p]+v)%52]}
+function canMove(p,j){return p==turn&&rolled&&(pos[p][j]==-1?diceNum==6:pos[p][j]<56&&pos[p][j]+diceNum<=56)}
+function draw(){var b=$("board");b.innerHTML="";
+for(var r=0;r<15;r++)for(var c=0;c<15;c++){var d=document.createElement("div");d.className="cell "+cc(r,c);
+var spot=false;for(var p=0;p<4;p++)for(var j=0;j<4;j++)if(homePos[p][j][0]==r&&homePos[p][j][1]==c)spot=true;
+if(spot){var s=document.createElement("div");s.className="spot";d.appendChild(s)}
+for(var p2=0;p2<4;p2++)for(var j2=0;j2<4;j2++){var t=at(p2,j2);if(t[0]==r&&t[1]==c){var g=document.createElement("button");g.className="goti"+(canMove(p2,j2)?" canMove":"");g.style.background="radial-gradient(circle at 35% 30%,#fff,"+cols[p2]+" 48%)";(function(pp,jj){g.onclick=function(){move(pp,jj)}})(p2,j2);(spot?d.firstChild:d).appendChild(g)}}
+b.appendChild(d)}
+for(var p3=0;p3<4;p3++){$("pbox"+p3).className="pbox"+(p3==turn?" turn":"");$("tray"+p3).className="tray"+(p3==turn?" turn":"")}
+var tray=$("tray"+turn),dice=$("dice");dice.style.left=(tray.offsetLeft+8)+"px";dice.style.top=(tray.offsetTop+8)+"px";dice.style.borderColor=cols[turn]}
+function roll(){if(rolled||moving||over)return;var n=0;var iv=setInterval(function(){drawDice(Math.floor(Math.random()*6)+1);if(++n>6){clearInterval(iv);diceNum=Math.floor(Math.random()*6)+1;drawDice(diceNum);
+six=diceNum==6?six+1:0;
+if(six>=3){six=0;$("msg").innerText="3 bar 6, baari khatam";setTimeout(function(){next(false)},1000);return}
+rolled=true;draw();$("msg").innerText=names[turn]+" ka "+diceNum+" aya, chamakti goti dabao";
+var can=false;for(var j=0;j<4;j++)if(canMove(turn,j))can=true;
+if(!can){$("msg").innerText=names[turn]+" ka "+diceNum+" aya, goti nahi chal sakti";setTimeout(function(){next(diceNum==6)},1000)}}},70)}
+function next(again){if(over)return;rolled=false;moving=false;
+if(!again){six=0;var i=active.indexOf(turn);do{i=(i+1)%active.length;turn=active[i]}while(pos[turn].every(function(v){return v>=56})&&!won(turn))}
+drawDice(6);draw();$("msg").innerText=names[turn]+" ki baari hai, dice pr tap kro"}
+function won(p){if(mode=="team"){var s=(p+2)%4;return pos[p].every(function(v){return v>=56})&&pos[s].every(function(v){return v>=56})}return pos[p].every(function(v){return v>=56})}
+function move(p,j){if(!rolled||moving||p!=turn||over)return;
+if(pos[p][j]==-1){if(diceNum!=6)return $("msg").innerText="Goti sirf 6 pr khuly gi";moving=true;pos[p][j]=0;kill(p,j);draw();$("msg").innerText=names[p]+" ki goti khul gayi, dobara baari";setTimeout(function(){next(true)},500);return}
+if(!canMove(p,j))return $("msg").innerText="Ye goti nahi chal sakti";
+moving=true;var steps=diceNum,done=0;
+var iv=setInterval(function(){pos[p][j]++;done++;draw();$("msg").innerText=names[p]+" step "+done+" / "+steps;
+if(done>=steps){clearInterval(iv);var win=pos[p][j]>=56,killed=kill(p,j);draw();
+if(won(p)){over=true;moving=false;finish(p);return}
+setTimeout(function(){next(diceNum==6||killed||win)},600)}},320)}
+function kill(p,j){if(pos[p][j]<0||pos[p][j]>50)return false;var mine=(starts[p]+pos[p][j])%52;if(safe.includes(mine))return false;var k=false;
+for(var q=0;q<4;q++){if(q==p||(mode=="team"&&team[q]==team[p]))continue;for(var x=0;x<4;x++)if(pos[q][x]>=0&&pos[q][x]<=50&&(starts[q]+pos[q][x])%52==mine){pos[q][x]=-1;k=true;$("msg").innerText=names[p]+" ny "+names[q]+" ki goti kill kr di ⚔️"}}return k}
+function finish(w){var n=mode=="team"?(team[w]==0?"Laal+Peela Team":"Hara+Neela Team"):names[w];
+if(pot>0){var com=Math.floor(pot*.05),prize=pot-com;adminWallet+=com;if(w==0)coins+=prize;save();alert(n+" jeet gaya 🏆\nPot: "+pot+"\nJeetny waly ko: "+prize+"\nAdmin 5%: "+com)}else alert(n+" jeet gaya 🏆");pot=0}
+showCoins();drawDice(6);
+</script></body></html>
