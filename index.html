@@ -49,11 +49,22 @@ input{font-size:22px;text-align:center;padding:11px;border-radius:14px;border:2p
 </head>
 <body>
 
-<div id="splash">
+<div id="splash" onclick="splashKhatam()">
 <img src="daanagoti2027.png" alt="DaanaGoti" onerror="this.style.display='none'">
 <h1>DaanaGoti</h1>
 <p>👑 MALIK 👑</p>
+<p style="font-size:16px;letter-spacing:1px">Tap kro, agy chalo 👆</p>
 </div>
+<script>
+var splashDone=false;
+function splashKhatam(){
+  if(splashDone)return;
+  splashDone=true;
+  document.getElementById("splash").style.display="none";
+  document.getElementById("popup").style.display="flex";
+}
+setTimeout(splashKhatam,2500);
+</script>
 
 <div class="popup" id="registerBox" style="display:none"><div class="box">
 <h2>👋 Khush Amdeed</h2>
@@ -302,4 +313,224 @@ function adminAdd(sign){
 }
 function makeCode(){
   let a=+document.getElementById("codeAmount").value;
-  if(!a)return
+  if(!a)return alert("Code ky coins likho");
+  let code="MT-"+Math.floor(1000+Math.random()*9000);
+  codes[code]=a;save();
+  document.getElementById("newCode").innerText=code+" = "+a+" coins";
+}
+function openSend(){
+  document.getElementById("sendCode").innerText="";
+  document.getElementById("sendBox").style.display="flex";
+  showCoins();
+}
+function checkNum(amount,rand){return (amount*7+rand*13+36)%10000;}
+function makeSendCode(){
+  let a=Math.floor(+document.getElementById("sendAmount").value);
+  if(!a||a<=0)return alert("Coins likho");
+  if(coins<999999999&&a>coins)return alert("Itny coins nahi hain");
+  if(coins<999999999)coins-=a;
+  let rand=Math.floor(100+Math.random()*900);
+  let code="SEND"+a+"-"+rand+"-"+checkNum(a,rand);
+  save();
+  document.getElementById("sendCode").innerText=code;
+}
+function useCode(){
+  let c=document.getElementById("redeem").value.trim().toUpperCase();
+  if(usedCodes.includes(c))return alert("Ye code use ho chuka hai");
+  let m=c.match(/^SEND(\d+)-(\d+)-(\d+)$/);
+  if(m){
+    let amount=+m[1],rand=+m[2],check=+m[3];
+    if(checkNum(amount,rand)==check){
+      if(coins<999999999)coins+=amount;
+      usedCodes.push(c);save();
+      alert(amount+" coins mil gaye! 🎉");
+      return;
+    }
+    return alert("Code ghalat hai");
+  }
+  if(codes[c]){
+    if(coins<999999999)coins+=codes[c];
+    alert(codes[c]+" coins mil gaye");
+    delete codes[c];save();
+  }
+  else alert("Code ghalat hai ya use ho chuka hai");
+}
+function openRoom(){
+  document.getElementById("roomCode").innerText=Math.floor(100000+Math.random()*900000);
+  document.getElementById("roomBox").style.display="flex";
+}
+function joinRoom(){
+  let c=document.getElementById("joinCode").value;
+  if(c.length==6){hide("roomBox");startGame();}
+  else alert("6 number ka code likho");
+}
+function openBet(){
+  document.getElementById("betBox").style.display="flex";
+  showCoins();
+}
+function startCustomBet(){
+  let bet=Math.floor(+document.getElementById("customBet").value);
+  if(!bet||bet<10)return alert("Kam sy kam 10 ki bet lagao");
+  if(bet>1000000)return alert("Zyada sy zyada 1M ki bet lag sakti hai");
+  startBetGame(bet);
+}
+function resetBoard(){
+  pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+  turnP=activePlayers[0];rolled=false;gameOver=false;six=false;
+}
+function openBoard(){
+  hide("popup");hide("registerBox");hide("betBox");
+  document.getElementById("home").style.display="none";
+  document.getElementById("game").style.display="block";
+  draw();showTurn();
+  window.scrollTo(0,0);
+}
+function startBetGame(bet){
+  if(bet>0&&coins<999999999&&coins<bet)return alert("Coins kam hain, bet nahi lag sakti");
+  currentBet=bet;
+  currentPot=bet*2;
+  if(bet>0&&coins<999999999)coins-=bet;
+  activePlayers=[0,2];
+  save();resetBoard();openBoard();
+  document.getElementById("potBar").innerText=bet>0?("💰 Pot: "+currentPot+" coins | Jeetny waly ko: "+Math.floor(currentPot*0.95)):"Bina Bet Game";
+  document.getElementById("msg").innerText="Laal (Tum) ki baari hai, Daany Phenko dabao";
+}
+function startGame(){
+  currentBet=0;currentPot=0;activePlayers=[0,1,2,3];resetBoard();openBoard();
+  document.getElementById("potBar").innerText="";
+  document.getElementById("msg").innerText="Laal ki baari hai, Daany Phenko dabao";
+}
+function backHome(){
+  document.getElementById("home").style.display="block";
+  document.getElementById("game").style.display="none";
+  showCoins();
+}
+function finishGame(winner){
+  gameOver=true;
+  if(currentPot>0){
+    let commission=Math.floor(currentPot*0.05);
+    let prize=currentPot-commission;
+    adminWallet+=commission;
+    if(winner==0&&coins<999999999)coins+=prize;
+    save();
+    alert(names[winner]+" jeet gaya! 🏆 Pot: "+currentPot+" Jeetny waly ko: "+prize+" Admin Wallet me gaya (5%): "+commission);
+  }else{
+    alert(names[winner]+" jeet gaya! 🏆");
+  }
+  currentBet=0;currentPot=0;
+  document.getElementById("potBar").innerText="";
+}
+const cols=["#e63946","#1faa59","#f4c20d","#2471d3"];
+const names=["Laal","Hara","Peela","Neela"];
+const startPos=[1,14,27,40];
+const safeSpots=[1,9,14,22,27,35,40,48];
+let pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+let turnP=0,total=0,six=false,rolled=false;
+const path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
+const homeCol=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+const homePos=[[[1,1],[1,4],[4,1],[4,4]],[[1,10],[1,13],[4,10],[4,13]],[[10,10],[10,13],[13,10],[13,13]],[[10,1],[10,4],[13,1],[13,4]]];
+function cc(r,c){
+  if(r<6&&c<6)return"r";if(r<6&&c>8)return"g";
+  if(r>8&&c>8)return"y";if(r>8&&c<6)return"b";
+  if(r==7&&c>0&&c<6)return"r";if(c==7&&r>0&&r<6)return"g";
+  if(r==7&&c>8&&c<14)return"y";if(c==7&&r>8&&r<14)return"b";
+  if(r==6&&c==1)return"r";if(r==1&&c==8)return"g";
+  if(r==8&&c==13)return"y";if(r==13&&c==6)return"b";
+  if(r>=6&&r<=8&&c>=6&&c<=8)return"y";
+  return"w";
+}
+function isSafeCell(r,c){
+  for(let i=0;i<safeSpots.length;i++){
+    let s=path[safeSpots[i]];
+    if(s[0]==r&&s[1]==c)return true;
+  }
+  return false;
+}
+function at(p,j){
+  let v=pos[p][j];
+  if(v==-1)return homePos[p][j];
+  if(v>=56)return[7,7];
+  if(v>=51)return homeCol[p][v-51];
+  return path[(startPos[p]+v)%52];
+}
+function showTurn(){
+  for(let p=0;p<4;p++){
+    let el=document.getElementById("pbox"+p);
+    if(el)el.className="pbox"+(p==turnP?" turn":"");
+  }
+}
+function draw(){
+  let b=document.getElementById("board");b.innerHTML="";
+  for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+    let d=document.createElement("div");d.className="cell "+cc(r,c);
+    let spot=homePos.flat().some(h=>h[0]==r&&h[1]==c);
+    if(spot){let s=document.createElement("div");s.className="spot";d.appendChild(s);}
+    else if(isSafeCell(r,c)){d.innerHTML="⭐";}
+    for(let p=0;p<4;p++)for(let j=0;j<4;j++){
+      let t=at(p,j);
+      if(t[0]==r&&t[1]==c){
+        let g=document.createElement("button");g.className="goti";
+        g.style.background=cols[p];
+        (function(pp,jj){g.onclick=function(){move(pp,jj);};})(p,j);
+        (spot?d.firstChild:d).appendChild(g);
+      }
+    }
+    b.appendChild(d);
+  }
+  showTurn();
+}
+function roll(){
+  if(rolled||gameOver)return;
+  let a=Math.floor(Math.random()*6)+1,b=Math.floor(Math.random()*6)+1;
+  let f=["⚀","⚁","⚂","⚃","⚄","⚅"];
+  document.getElementById("dice").innerText=f[a-1]+" "+f[b-1];
+  total=a+b;six=(a==6||b==6);rolled=true;
+  document.getElementById("msg").innerText=names[turnP]+": "+a+"+"+b+"="+total+" apni goti dabao";
+  let canMove=pos[turnP].some(v=>(v>=0&&v<56)||(v==-1&&six));
+  if(!canMove){
+    document.getElementById("msg").innerText=names[turnP]+" ka 6 nahi aya, baari agy gayi";
+    setTimeout(next,1000);
+  }
+}
+function next(){
+  if(gameOver)return;
+  rolled=false;
+  if(!six){
+    let i=activePlayers.indexOf(turnP);
+    turnP=activePlayers[(i+1)%activePlayers.length];
+  }
+  six=false;
+  showTurn();
+  document.getElementById("msg").innerText=names[turnP]+(turnP==0&&currentPot>0?" (Tum)":"")+" ki baari hai, Daany Phenko dabao";
+}
+function move(p,j){
+  if(!rolled||p!=turnP||gameOver)return;
+  if(pos[p][j]==-1){
+    if(!six){document.getElementById("msg").innerText="Bahir ky liye 6 chahiye, doosri goti dabao";return;}
+    pos[p][j]=0;
+  }else if(pos[p][j]<56){
+    pos[p][j]=Math.min(56,pos[p][j]+total);
+  }else{
+    return;
+  }
+  let killed=false;
+  if(pos[p][j]>=0&&pos[p][j]<=50){
+    let mine=(startPos[p]+pos[p][j])%52;
+    if(!safeSpots.includes(mine)){
+      for(let q=0;q<4;q++)if(q!=p)for(let k=0;k<4;k++){
+        if(pos[q][k]>=0&&pos[q][k]<=50&&(startPos[q]+pos[q][k])%52==mine){
+          pos[q][k]=-1;killed=true;
+          document.getElementById("msg").innerText=names[p]+" ny "+names[q]+" ki goti maar di! ⚔️";
+        }
+      }
+    }
+  }
+  draw();
+  if(pos[p].every(v=>v>=56)){finishGame(p);return;}
+  if(killed)six=true;
+  setTimeout(next,700);
+}
+try{showDays();showPlayer();save();}catch(e){}
+</script>
+</body>
+</html>
