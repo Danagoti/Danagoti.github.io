@@ -1,63 +1,230 @@
 <!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DaanaGoti MALIK</title><style>
-*{box-sizing:border-box}body{font-family:sans-serif;text-align:center;background:linear-gradient(#0a5c36,#063d24);color:#fff;margin:0;padding:12px;min-height:100vh}
-h1{font-size:44px;margin:6px}.pill{background:#0007;border-radius:25px;padding:9px 15px;font-weight:bold;color:#fff;border:0}
+*{box-sizing:border-box}body{font-family:sans-serif;text-align:center;background:linear-gradient(#0a5c36,#063d24);color:#fff;margin:0;padding:12px}
+h1{font-size:44px;margin:6px}
+.pill{background:#0007;border-radius:25px;padding:9px 15px;font-weight:bold;color:#fff;border:0}
 .logo{width:100%;max-width:440px;border-radius:20px;border:3px solid #ffd700;margin-top:12px}
 .top{display:flex;justify-content:space-between;max-width:440px;margin:auto}
 .row{display:flex;gap:8px;max-width:440px;margin:12px auto}
 .btn{flex:1;border:3px solid #ffd700;background:#0007;color:#fff;border-radius:16px;padding:13px 2px;font-size:16px;font-weight:bold}
 .btn.on{background:#ffd700;color:#5b3200}
 .hb{flex:1;border:4px solid transparent;color:#fff;border-radius:16px;padding:13px 2px;font-size:16px;font-weight:bold}
-.hb.on{border-color:#ffd700;box-shadow:0 0 16px #ffd700}
-#h0{background:#d90429}#h1{background:#06a94d}#h2{background:#f7b801;color:#5b3200}#h3{background:#1256d6}
+.hb.on{border-color:#ffd700}
+#h0{background:#d90429}#h1{background:#06a94d}
+#h2{background:#f7b801;color:#5b3200}#h3{background:#1256d6}
+</style>
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:14px auto}
 .card{border:0;border-radius:20px;padding:25px 8px;font-size:20px;font-weight:bold;color:#fff}
 .big{background:linear-gradient(#ffe259,#ffa751);border:0;width:88%;max-width:440px;padding:15px;font-size:20px;font-weight:bold;border-radius:30px;margin-top:10px;color:#5b3200}
-#game{display:none}.players{display:flex;gap:8px;max-width:480px;margin:6px auto}
+#game{display:none}
+.players{display:flex;gap:8px;max-width:480px;margin:6px auto}
 .pbox{flex:1;border-radius:14px;padding:8px 4px;font-weight:bold;background:#0007;border:3px solid transparent}
-.pbox.turn{border-color:#ffd700;box-shadow:0 0 14px #ffd700}
+.pbox.turn{border-color:#ffd700}
 #wrap{position:relative;width:min(97vw,500px);margin:6px auto;border:4px solid #d4af37;border-radius:18px;overflow:hidden;background:#fff}
 #board{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:100%;aspect-ratio:1}
-.tray{position:absolute;z-index:5;width:50px;height:50px;border-radius:14px;background:radial-gradient(circle,#3a2a00,#120c00);border:3px solid #d4af37}
-.tray.turn{border-color:#ffd700;box-shadow:0 0 18px #ffd700}
-#t0{top:0;left:0}#t1{top:0;right:0}#t2{bottom:22px;right:0}#t3{bottom:22px;left:0}
+.tray{position:absolute;z-index:5;width:50px;height:50px;border-radius:14px;background:#120c00;border:3px solid #d4af37}
+.tray.turn{border-color:#ffd700}
+#t0{top:0;left:0}#t1{top:0;right:0}
+#t2{bottom:22px;right:0}#t3{bottom:22px;left:0}
+<style>
 #dice{position:absolute;z-index:6;width:42px;height:42px;background:#fff;border:3px solid #d4af37;border-radius:11px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;gap:2px}
-.dot{width:100%;aspect-ratio:1;border-radius:50%}.dot.on{background:#111}.dot.red{background:#e63946}
-#center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;background:radial-gradient(circle,#3a2a00,#000 72%);border-radius:50%;border:4px solid #d4af37;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;line-height:1}
-#center b{font-family:Georgia,serif;font-style:italic;font-size:clamp(22px,6.5vw,36px);color:#ffd700}
-.cell{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #999;background:#fffdf4}
-.star{position:absolute;color:#b8860b}.r{background:#e63946}.g{background:#0faa4d}.y{background:#f4c20d}.b{background:#1256d6}
-.hR,.hG,.hY,.hB,.in{border:0}.hR{background:#d90429}.hG{background:#06a94d}.hY{background:#f7b801}.hB{background:#1256d6}.in{background:#fff}
-.spot{background:#fff;border-radius:50%;width:98%;height:98%;display:flex;align-items:center;justify-content:center}
-.goti{position:relative;z-index:2;width:92%;aspect-ratio:1;border-radius:50%;border:2px solid #fff8dc;padding:0}
-.can{outline:3px solid #ffd700}#msg{font-size:19px;font-weight:bold;color:#ffe259}
-</style></head><body><div id="home">
-<div class="top"><div class="pill">👤 Player</div><div class="pill">🪙 <span id="coins">500</span></div></div>
+.dot{width:100%;aspect-ratio:1;border-radius:50%}
+.dot.on{background:#111}.dot.red{background:#e63946}
+#center
+  <div id="home">
+<div class="top">
+<div class="pill">👤 Player</div>
+<div class="pill">🪙 <span id="coins">500</span></div>
+</div>
 <img class="logo" src="IMG_20261224_110438.jpg" onerror="this.onerror=function(){this.style.display='none'};this.src='Screenshot_2026-12-24-02-20-52-53.jpg'">
-<div style="font-size:54px">👑</div><h1>DaanaGoti</h1>
+<div style="font-size:54px">👑</div>
+<h1>DaanaGoti</h1>
 <div style="color:#ffd700;font-weight:bold;letter-spacing:4px">★ MALIK ★</div>
 <button class="pill" style="margin-top:10px;background:#ffd700;color:#5b3200" onclick="secretTap()">👑 Admin</button>
 <p><b>🏠 Apna Ghar Select Kro</b></p>
 <div class="row">
 <button class="hb on" id="h0" onclick="setHome(0)">🔴 Laal</button>
-<button class="hb" id="h1" onclick="setHome(1)">🟢 Hara</button>
-<button class="hb" id="h2" onclick="setHome(2)">🟡 Peela</button>
-<button class="hb" id="h3" onclick="setHome(3)">🔵 Neela</button></div>
-<div class="row">
+<button class="hb" id="h1" onclick="setHome(1)">🟢 Hara
+ <div class="row">
 <button class="btn on" id="tc" onclick="setType('classic')">👑 Classic</button>
-<button class="btn" id="ta" onclick="setType('arrow')">➡️ Arrow</button>
-<button class="btn" id="tq" onclick="setType('quick')">⚡ Quick</button></div>
-<div class="menu">
-<button class="card" style="background:#f07d00" onclick="start('single')">👤<br>Single</button>
-<button class="card" style="background:#7b2ff7" onclick="start('computer')">🤖<br>Computer</button>
-<button class="card" style="background:#1faa59" onclick="start('team')">👥<br>Team</button>
-<button class="card" style="background:#2471d3" onclick="start('four')">🎲<br>4 Single</button></div>
-<button class="big" onclick="bet()">var names=["Laal","Hara","Peela","Neela"];
+<button class="btn" id="ta" onclick
+ <div id="game">
+<button class="pill" onclick="location.reload()">⬅ Wapis</button>
+<div id="pot" style="color:#ffd700;font-weight:bold;font-size:19px;margin:8px"></div>
+<div class="players">
+<div class="pbox" id="p0"></div>
+<div class="pbox" id="p1"></div>
+</div>
+<div id="wrap"><div id="board"></div>
+<div id="center"><div>👑</div><b>Malik</b><div style="color
+  <script>
+function $(i){return document.getElementById(i)}
+var my=0,opp=2,type="classic",mode="single";
+var active=[0,2],pot=0,over=false,six=0,pc=4;
+var coins=+localStorage.getItem("coins")||500;
+var adminWallet=+localStorage.getItem("adminWallet1000M");
+if(!adminWallet||adminWallet<1000000000)adminWallet=1000000000;
+var codes={},used=[];
+try{
+codes=JSON.parse(localStorage.getItem("codes
+  function secretTap(){
+var u=prompt("Admin Username");
+var p=prompt("Admin Password");
+if(u!="tayyab"||p!="tayyab@36")
+return alert("Username ya Password ghalat hai");
+var a=prompt("👑 ADMIN PANEL\nTumhary Coins: "+
+(coins>=999999999?"∞":coins)+
+"\n🏦 Admin ky pas: "+adminWallet+
+" coins (1000M)\n\nApny coins likho, unlimited ky liye 999999999\nGiveaway code ky liye MT-1234:5000 likho");
+if(!a)return;
+if(a.indexOf(":")>0){
+var x=a.split(":");
+codes[x[0].toUpperCase()]=+x[1];
+alert("🎁 Code ban gaya: "+x[0].toUpperCase()+" = "+x[1]+" coins")
+}else{
+coins=+a;
+alert("Ab tumhary coins: "+(coins>=999999999?"∞":coins))
+}
+save()}
+    function checkNum(a,r){return(a*7+r*13+36)%10000}
+function sendCoins(){
+var a=Math.floor(+prompt("Kitny coins bhejna hai?\nTumhary coins: "+
+var names=["Laal","Hara","Peela","Neela"];
 var icons=["🔴","🟢","🟡","🔵"];
 var cols=["#ff1a1a","#00e64d","#ffd11a","#1a66ff"];
-var starts=[1,14,27,40],safe=[1,9,14,22,27,35,40,48],team=[0,1,0,1];
+var starts=[1,14,27,40];
+var safe=[1,9,14,22,27,35,40,48];
+var team=[0,1,0,1];
 var pos,turn=0,num=0,rolled=false,moving=false;
-var path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
-var hc=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7]
-</script></body></html>
+var path=[[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],
+[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],
+[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],
+[8,11],[8,10],[8,9],[9,8]
+function setHome(p){my=p;opp=(p+2)%4;
+for(var i=0;i<4;i++)
+$("h"+i).className="hb"+(i==p?" on":"")}
+function setType(t){type=t;
+$("tc").className="btn"+(t=="classic"?" on":"");
+$("ta").className="btn"+(t=="arrow"?" on":"");
+$("tq").className="btn"+(t=="quick"?" on":"")}
+function bet(){
+var b=+prompt("Bet likho 10 sy 1000000 tak");
+if(!b||b<10||b>1000000)return alert("10 sy 1M tak");
+if(coins<999999999&&coins<b)
+return alert("Coins kam hain");
+if(coins<999999999)coins-=b;
+save();pot=b*2;start("computer")}
+function start(m){mode=m;opp=(my+2)%4;
+active=(m=="single"||m=="computer")?[my,opp]:
+[my,(my+1)%4,(my+2)%4,(my+3)%4];
+pc=type=="quick"?2:4;
+pos=[[-1,-1,-1,-1],[-1,-1,-1,-1],
+[-1,-1,-1,-1],[-1,-1,-1,-1]];
+if(type=="quick")
+for(var p=0;p<4;p++)
+function dice(n){
+var m={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],
+5:[0,2,4,6,]
+function at(p,j){var v=pos[p][j];
+return v==-1?hp[p][j]:v>=56?[7,7]:
+v>=51?hc[p][v-51]:path[(starts[p]+v)%52]}
+function can(p,j){
+return j<pc&&p==turn&&rolled&&
+(pos[p][j]==-1?num==6:
+pos[p][j]<56&&pos[p][j]+num<=56)}
+function draw(){
+var b=$("board");b.innerHTML="";
+for(var r=0;r<15;r++)
+for(var c=0;c<15;c++){
+var d=document.createElement("div");
+d.className="cell "+cc(r,c);
+for(var i=0;i<52;i++)
+if(path[i][0]==r&&path[i][1]==c&&safe.includes(i)){
+var s=document.createElement("span");
+s.className="star";s.innerText="★";
+d.appendChild(s)}
+var spot=false;
+for(var p=0;p<4;p++)if(active.includes(p))
+for(var j=0;j<pc;j++)
+if(hp[p][j][0]==r&&hp[p]
+ var here=[];
+for(var p=0;p<4;p++)if(active.includes(p))
+for(var j=0;j<pc;j++){
+var a=at(p,j);
+if(a[0]==r&&a[1]==c)here.push([p,j])}
+if(here.length){
+var w=document.createElement("div");
+w.className="pawns";
+here.forEach(function(x){
+var p=x[0],j=x[1];
+var q=document.createElement("div");
+q.className="pawn"+(can(p,j)?" can":"");
+q.style.background=cols[p];
+q.innerText="♟";
+q.onclick=function(){move(p,j)};
+w.appendChild(q)});
+d.appendChild(w)}
+b.appendChild(d)}
+for(var i=0;i<4;i++)
+$("t"+i).className="turn"+(i==turn?" on":"");
+$("t"+turn).innerText="▶ "+names[turn]+" ki baari"}
+function roll(){
+if(rolled||moving||over)return;
+if(mode=="computer"&&turn!=my)return;
+moving=true;var n=0;
+var iv=setInterval(function(){
+dice(1+Math.floor(Math.random()*6));
+if(++n>8){clearInterval(iv);moving=false;
+num=1+Math.floor(Math.random()*6);
+dice(num);rolled=true;
+if(num==6)six++;else six=0;
+if(six>=3){six=0;
+$("msg").innerText="3 dafa 6! Baari gayi 😅";
+return setTimeout(next,900)}
+var ok=false;
+for(var j=0;j<pc;j++)if(can(turn,j))ok=true;
+$("msg").innerText=names[turn]+" ko "+num+
+" aya"+(ok?", goti chuno":" , koi goti nahi chal sakti");
+draw();
+if(!ok)setTimeout(next,900);
+else if(mode=="computer"&&turn!=my)
+setTimeout(bot,700)}},70)}
+  function move(p,j){
+if(!can(p,j)||moving||over)return;
+if(mode=="computer"&&p!=my)return;
+rolled=false;moving=true;
+var from=pos[p][j];
+if(from==-1){pos[p][j]=0;draw();
+setTimeout(function(){finish(p,j,false)},350);return}
+var step=0;
+var iv=setInterval(function(){
+pos[p][j]++;draw();
+if(++step>=num){clearInterval(iv);
+finish(p,j,false)}},220)}
+function finish(p,j)
+draw();moving=false;
+if(killed)$("msg").innerText=names[p]+" ny goti maar di! ⚔️";
+if(home)$("msg").innerText=names[p]+" ki goti ghar pohanch gayi! 🏠";
+var won=true;
+for(var k=0;k<pc;k++)if(pos[p][k]!=56)won=false;
+if(mode=="team"){
+won=true;
+for(var q=0;q<4;q++)if(team[q]==team[p])
+for(var k=function botRoll(){if(!over&&turn!=my)rollBot()}
+function rollBot(){
+if(rolled||moving||over)return;
+moving=true;var n=0;
+var iv=setInterval(function(){
+dice(1+Mathfunction win(p){over=true;
+var me=(mode=="team"?team[p]==team[my]:p==my);
+if(me&&pot){coins+=pot;
+$("msg").innerText="🎉 Tum jeet gaye! "+pot+" coins mil gaye!"}
+else if(me)$("msg").innerText="🎉 Tum jeet gaye, mubarak ho!";
+else $("msg").innerText="😢 "+names[p]+" jeet gaya"+
+(pot?", pot gaya":"");
+if(mesetHome(0);setType("classic");showCoins();
+</script>
+</body>
+</html>
